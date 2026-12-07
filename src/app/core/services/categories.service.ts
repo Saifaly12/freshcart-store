@@ -14,4 +14,10 @@ export class CategoriesService {
   getspecificCategory(categoryId: string): Observable<any> {
     return this.httpClient.get(environment.baseUrl + `/api/v1/categories/${categoryId}`);
   }
+
+  getProductsByCategory(categoryId: string): Observable<any> {
+    return this.httpClient.get(
+      environment.baseUrl + `/api/v1/products?category=${categoryId}&limit=100`,
+    );
+  }
 }
