@@ -1,0 +1,106 @@
+<section class="py-10">
+  <div class="container">
+    <app-section-title> Shop By <span class="text-primary">Category</span> </app-section-title>
+
+    <div class="mt-6 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+      @for (category of CategoriesList(); track category._id) {
+        <div
+          [routerLink]="['/category', category._id, category.slug]"
+          class="group cursor-pointer rounded-xl border border-gray-200 bg-white p-5 text-center transition-all duration-300 hover:border-emerald-50 hover:shadow-lg"
+        >
+          <div
+            class="mx-auto mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-gray-50"
+          >
+            <img
+              [src]="category.image"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              [alt]="category.name"
+            />
+          </div>
+          <h3 class="font-medium text-gray-800 transition-colors group-hover:text-emerald-600">
+            {{ category.name }}
+          </h3>
+        </div>
+      }
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 p-6 font-sans bg-gray-50">
+      <div
+        class="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#10b981] to-[#047857] p-8 text-white shadow-md"
+      >
+        <div class="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/10 blur-xs"></div>
+        <div class="absolute -bottom-10 -left-10 h-36 w-36 rounded-full bg-black/5 blur-xs"></div>
+
+        <div class="relative z-10 flex flex-col h-full">
+          <div
+            class="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold mb-4 backdrop-blur-md"
+          >
+            <i class="fa-solid fa-fire text-orange-400"></i> Deal of the Day
+          </div>
+
+          <h2 class="text-2xl md:text-3xl font-extrabold mb-1 tracking-tight">
+            Fresh Organic Fruits
+          </h2>
+          <p class="text-white/90 text-xs md:text-sm mb-6">
+            Get up to 40% off on selected organic fruits
+          </p>
+
+          <div class="flex items-baseline gap-3 mb-8">
+            <span class="text-2xl md:text-3xl font-black tracking-tight">40% OFF</span>
+            <span class="text-xs md:text-sm text-white/90">
+              Use code: <span class="font-bold text-white tracking-wide">ORGANIC40</span>
+            </span>
+          </div>
+
+          <div class="mt-auto">
+            <a
+              href="#"
+              class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs md:text-sm font-bold text-[#047857] transition hover:bg-gray-100 shadow-sm"
+            >
+              Shop Now
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#ff7a30] via-[#fa4f43] to-[#f41b5d] p-8 text-white shadow-md"
+      >
+        <div class="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/10 blur-xs"></div>
+        <div class="absolute -bottom-10 -left-10 h-36 w-36 rounded-full bg-black/5 blur-xs"></div>
+
+        <div class="relative z-10 flex flex-col h-full">
+          <!-- البادج العلوي -->
+          <div
+            class="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold mb-4 backdrop-blur-md"
+          >
+            <i class="fa-solid fa-hand-sparkles text-yellow-300"></i> New Arrivals
+          </div>
+
+          <h2 class="text-2xl md:text-3xl font-extrabold mb-1 tracking-tight">Exotic Vegetables</h2>
+          <p class="text-white/90 text-xs md:text-sm mb-6">
+            Discover our latest collection of premium vegetables
+          </p>
+
+          <div class="flex items-baseline gap-3 mb-8">
+            <span class="text-2xl md:text-3xl font-black tracking-tight">25% OFF</span>
+            <span class="text-xs md:text-sm text-white/90">
+              Use code: <span class="font-bold text-white tracking-wide">FRESH25</span>
+            </span>
+          </div>
+
+          <div class="mt-auto">
+            <a
+              href="#"
+              class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs md:text-sm font-bold text-[#f41b5d] transition hover:bg-gray-100 shadow-sm"
+            >
+              Explore Now
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

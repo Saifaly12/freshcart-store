@@ -1,0 +1,37 @@
+.item {
+  background-image:
+    linear-gradient(to right, #00c758e6, #05df7280), url(/images/home-slider-1.d79601a8.png);
+  background-size: cover;
+  background-position: center;
+}
+
+swiper-container::part(bullet) {
+  background-color: aliceblue;
+  transition: all 0.4s ease;
+  height: 10px;
+}
+swiper-container::part(bullet):hover {
+  background-color: aliceblue;
+  width: 18px;
+  height: 10px;
+  border-radius: 16px;
+}
+swiper-container::part(bullet-active) {
+  background-color: aliceblue;
+  width: 20px;
+  height: 10px;
+  border-radius: 16px;
+  transition: all 1s ease;
+}
+
+swiper-container::part(button-next),
+swiper-container::part(button-prev) {
+  background-color: white;
+  color: var(--color-primary);
+  padding: 18px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-inline: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.358);
+}

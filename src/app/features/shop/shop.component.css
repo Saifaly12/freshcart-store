@@ -1,0 +1,69 @@
+:host ::ng-deep .ngx-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+:host ::ng-deep .ngx-pagination::before,
+:host ::ng-deep .ngx-pagination::after,
+:host ::ng-deep .ngx-pagination .pagination-previous a::before,
+:host ::ng-deep .ngx-pagination .pagination-previous.disabled::before,
+:host ::ng-deep .ngx-pagination .pagination-next a::after,
+:host ::ng-deep .ngx-pagination .pagination-next.disabled::after {
+  content: none;
+}
+
+:host ::ng-deep .ngx-pagination li {
+  margin: 0;
+}
+
+:host ::ng-deep .ngx-pagination li > a,
+:host ::ng-deep .ngx-pagination li.current,
+:host ::ng-deep .ngx-pagination li.disabled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+:host ::ng-deep .ngx-pagination .pagination-previous > a,
+:host ::ng-deep .ngx-pagination .pagination-next > a,
+:host ::ng-deep .ngx-pagination .pagination-previous.disabled,
+:host ::ng-deep .ngx-pagination .pagination-next.disabled {
+  padding: 0 16px;
+}
+
+:host ::ng-deep .ngx-pagination li > a:hover {
+  background: #fff;
+  border-color: #138d46;
+  color: #138d46;
+}
+
+:host ::ng-deep .ngx-pagination li.current {
+  background: #138d46;
+  border-color: #138d46;
+  color: #fff;
+}
+
+:host ::ng-deep .ngx-pagination li.disabled {
+  background: #f9fafb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+:host ::ng-deep .ngx-pagination li > a:focus-visible {
+  outline: 2px solid #138d46;
+  outline-offset: 2px;
+}

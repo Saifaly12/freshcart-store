@@ -1,0 +1,111 @@
+<section class="py-10">
+  <div class="container">
+    <app-section-title> My <span class="text-primary">Orders</span> </app-section-title>
+
+    @if (ordersList().length > 0) {
+      <div class="mt-5 space-y-5">
+        @for (order of ordersList(); track order._id) {
+          <div class="rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 bg-gray-50 px-6 py-4">
+              <div class="flex flex-wrap items-center gap-x-8 gap-y-1 text-sm">
+                <div>
+                  <p class="text-xs uppercase tracking-wide text-gray-400">Order</p>
+                  <p class="font-semibold text-secondary">#{{ order.id }}</p>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wide text-gray-400">Placed</p>
+                  <p class="font-medium text-gray-700">{{ order.createdAt | date: 'mediumDate' }}</p>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wide text-gray-400">Payment</p>
+                  <p class="font-medium text-gray-700">
+                    {{ order.paymentMethodType === 'card' ? 'Card' : 'Cash on delivery' }}
+                  </p>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wide text-gray-400">Total</p>
+                  <p class="font-bold text-primary">{{ order.totalOrderPrice }} EGP</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
+                  [class]="
+                    order.isPaid
+                      ? 'bg-emerald-50 text-emerald-600'
+                      : 'bg-amber-50 text-amber-600'
+                  "
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  {{ order.isPaid ? 'Paid' : 'Not paid' }}
+                </span>
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
+                  [class]="
+                    order.isDelivered
+                      ? 'bg-emerald-50 text-emerald-600'
+                      : 'bg-gray-100 text-gray-600'
+                  "
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  {{ order.isDelivered ? 'Delivered' : 'On the way' }}
+                </span>
+              </div>
+            </div>
+
+            <div class="divide-y divide-gray-100">
+              @for (item of order.cartItems; track item._id) {
+                <div class="flex items-center gap-4 px-6 py-4">
+                  <div class="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-gray-100 bg-gray-50">
+                    <img
+                      [src]="item.product.imageCover"
+                      [alt]="item.product.title"
+                      class="h-full w-full object-contain"
+                    />
+                  </div>
+                  <div class="min-w-0 grow">
+                    <p class="truncate font-medium text-gray-800">{{ item.product.title }}</p>
+                    <p class="text-sm text-gray-500">{{ item.count }} × {{ item.price }} EGP</p>
+                  </div>
+                  <p class="font-semibold text-secondary">{{ item.count * item.price }} EGP</p>
+                </div>
+              }
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 px-6 py-4 text-sm text-gray-500">
+              <p class="flex items-center gap-2">
+                <i class="fas fa-location-dot text-gray-400"></i>
+                {{ order.shippingAddress.details }}, {{ order.shippingAddress.city }}
+              </p>
+              <p class="flex items-center gap-2">
+                <i class="fas fa-phone text-gray-400"></i>
+                {{ order.shippingAddress.phone }}
+              </p>
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="text-center px-4 max-w-md mx-auto py-16">
+        <div class="mx-auto flex h-40 w-40 items-center justify-center rounded-full bg-gray-50 mb-8">
+          <i class="fa-solid fa-box-open text-6xl text-gray-300"></i>
+        </div>
+
+        <h2 class="text-3xl font-bold text-gray-900 mb-4 tracking-tight">No orders yet</h2>
+
+        <p class="text-gray-500 mb-10 text-lg leading-relaxed">
+          When you place an order it will show up here with its items and status.
+        </p>
+
+        <button
+          routerLink="/shop"
+          class="inline-flex items-center justify-center gap-3 rounded-full bg-emerald-500 px-8 py-4 text-base font-semibold text-white transition-all duration-200 hover:bg-emerald-600 hover:-translate-y-0.5 focus:ring-4 focus:ring-emerald-100 shadow-sm hover:shadow-md cursor-pointer"
+        >
+          Start Shopping
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    }
+  </div>
+</section>

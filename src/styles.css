@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+@import 'flowbite/src/themes/default.css';
+@import 'ngx-toastr/toastr';
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+
+@utility container {
+  margin-inline: auto;
+}
+
+@theme {
+  --color-primary: #16a34a;
+  --color-secondary: #101828;
+  --color-danger: #fb2c36;
+}
+
+body {
+  font-family: 'Exo', sans-serif;
+}
+html {
+  scroll-behavior: smooth;
+}
+@font-face {
+  font-family: 'Exo';
+  src: url('/fonts/e-commerse%20font/static/Exo-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Exo';
+  src: url('/fonts/e-commerse%20font/static/Exo-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===================== Glass toast – FreshCart ===================== */
+.toast-container .ngx-toastr.custom-glass-toast {
+  --accent: #fb2c36;
+  --accent-soft: #ff8a8f;
+  --ring: rgba(251, 44, 54, 0.18);
+  --tint: rgba(254, 242, 242, 0.78);
+
+  position: relative;
+  isolation: isolate;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  margin-bottom: 12px;
+  padding: 16px 52px 16px 62px;
+  overflow: hidden;
+  opacity: 1;
+  font-family: 'Exo', sans-serif;
+  color: #101828;
+
+  background-color: var(--tint);
+  background-image: none !important;
+
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  box-shadow:
+    inset 4px 0 0 var(--accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 12px 32px -8px rgba(16, 24, 40, 0.28),
+    0 0 0 1px rgba(16, 24, 40, 0.05);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.toast-container .ngx-toastr.custom-glass-toast.toast-success {
+  --accent: #16a34a;
+  --accent-soft: #6ee7a0;
+  --ring: rgba(22, 163, 74, 0.18);
+  --tint: rgba(240, 253, 244, 0.8);
+}
+.toast-container .ngx-toastr.custom-glass-toast.toast-warning {
+  --accent: #f59e0b;
+  --accent-soft: #fcd34d;
+  --ring: rgba(245, 158, 11, 0.2);
+  --tint: rgba(255, 251, 235, 0.82);
+}
+.toast-container .ngx-toastr.custom-glass-toast.toast-info {
+  --accent: #3b82f6;
+  --accent-soft: #93c5fd;
+  --ring: rgba(59, 130, 246, 0.18);
+  --tint: rgba(239, 246, 255, 0.82);
+}
+
+.toast-container .ngx-toastr.custom-glass-toast:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 4px 0 0 var(--accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 16px 38px -8px rgba(16, 24, 40, 0.34),
+    0 0 0 1px rgba(16, 24, 40, 0.06);
+}
+
+.toast-container .ngx-toastr.custom-glass-toast::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 55%);
+}
+
+.toast-container .ngx-toastr.custom-glass-toast::before {
+  content: '!';
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font:
+    700 16px/1 'Exo',
+    sans-serif;
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--ring);
+}
+.toast-container .ngx-toastr.custom-glass-toast.toast-success::before {
+  content: '✓';
+}
+.toast-container .ngx-toastr.custom-glass-toast.toast-info::before {
+  content: 'i';
+}
+
+.toast-container .ngx-toastr.custom-glass-toast .toast-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 2px;
+  color: #101828;
+}
+.toast-container .ngx-toastr.custom-glass-toast .toast-message {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: rgba(16, 24, 40, 0.72);
+  word-break: break-word;
+}
+
+.toast-container .ngx-toastr.custom-glass-toast .toast-close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  float: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: block;
+  font-size: 0;
+  color: rgba(16, 24, 40, 0.45);
+  text-shadow: none;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  opacity: 1;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.toast-container .ngx-toastr.custom-glass-toast .toast-close-button span {
+  display: none;
+}
+.toast-container .ngx-toastr.custom-glass-toast .toast-close-button::before,
+.toast-container .ngx-toastr.custom-glass-toast .toast-close-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.toast-container .ngx-toastr.custom-glass-toast .toast-close-button::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.toast-container .ngx-toastr.custom-glass-toast .toast-close-button::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.toast-container .ngx-toastr.custom-glass-toast .toast-close-button:hover {
+  color: #101828;
+  background: rgba(16, 24, 40, 0.08);
+  transform: rotate(90deg);
+}
+
+.toast-container .ngx-toastr.custom-glass-toast .toast-progress {
+  height: 3px;
+  opacity: 1;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+}

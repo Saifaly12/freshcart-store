@@ -1,0 +1,32 @@
+<section class="py-10">
+  <div class="container">
+    <app-section-title> Featured <span class="text-primary">Products</span> </app-section-title>
+    <div class="mt-5 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+      @for (
+        proudct of proudctList()
+          | paginate
+            : { id: 'foo', itemsPerPage: pageSize(), currentPage: cp(), totalItems: total() };
+        track proudct._id
+      ) {
+        <app-card [proudct]="proudct"></app-card>
+      }
+    </div>
+
+    <div class="flex justify-center my-4.5">
+      <pagination-controls
+        (pageChange)="onPageChange($event)"
+        id="foo"
+        [maxSize]="9"
+        [directionLinks]="true"
+        [autoHide]="true"
+        [responsive]="true"
+        previousLabel="Previous"
+        nextLabel="Next"
+        screenReaderPaginationLabel="Pagination"
+        screenReaderPageLabel="page"
+        screenReaderCurrentLabel="You're on page"
+      >
+      </pagination-controls>
+    </div>
+  </div>
+</section>

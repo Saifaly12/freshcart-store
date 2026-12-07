@@ -1,0 +1,60 @@
+<header class="bg-linear-to-br from-violet-600 to-purple-400 py-12 text-white">
+  <div class="container">
+    <nav class="text-sm text-white/80">
+      <a routerLink="/" class="hover:text-white transition-colors">Home</a>
+      <span class="mx-2">/</span>
+      <a
+        routerLink="/brands"
+        class="active font-medium text-white hover:text-white transition-colors cursor-pointer"
+        >Brands</a
+      >
+    </nav>
+
+    <div class="mt-6 flex items-center gap-5">
+      <div class="size-20 rounded-2xl bg-white/20 shadow-lg flex items-center justify-center">
+        <i class="fa-solid fa-tags text-3xl"></i>
+      </div>
+      <div>
+        <h1 class="text-4xl font-bold">Top Brands</h1>
+        <p class="mt-1 text-lg text-white/80">Shop from your favorite brands</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="bg-slate-50 py-10">
+  <div class="container">
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+      @for (brand of brandList(); track brand._id) {
+        <a [routerLink]="['/brands', brand._id]">
+          <div
+            class="group cursor-pointer bg-white rounded-2xl p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+          >
+            <div class="bg-slate-50 rounded-xl p-5 overflow-hidden">
+              <img
+                [src]="brand.image"
+                [alt]="brand.name"
+                class="h-24 w-full object-contain transition-transform duration-300 group-hover:scale-110"
+              />
+            </div>
+
+            <h3
+              class="mt-4 text-sm font-medium text-slate-800 transition-colors duration-300 group-hover:text-violet-700"
+            >
+              {{ brand.name }}
+            </h3>
+
+            <span
+              class="mt-1 inline-flex items-center gap-1 text-xs text-slate-800 transition-colors duration-300 group-hover:text-violet-500"
+            >
+              View Products
+              <i
+                class="fa-solid fa-arrow-right transition-transform duration-300 group-hover:translate-x-1"
+              ></i>
+            </span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>

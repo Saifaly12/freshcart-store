@@ -1,0 +1,68 @@
+<div
+  class="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow duration-300 group"
+>
+  <div class="relative overflow-hidden mb-4 h-56">
+    <img
+      [src]="proudct().imageCover"
+      [alt]="proudct().title"
+      class="w-full h-full object-contain"
+    />
+
+    <div class="absolute top-2 right-2 flex flex-col gap-2">
+      <button
+        (click)="addToWishlist(proudct()._id)"
+        title="Add to wishlist"
+        class="w-9 h-9 bg-white shadow-sm border border-gray-100 rounded-full flex items-center justify-center text-sm text-gray-600 hover:bg-primary hover:text-white transition-all cursor-pointer"
+      >
+        <i class="far fa-heart"></i>
+      </button>
+      <button
+        class="w-9 h-9 bg-white shadow-sm border border-gray-100 rounded-full flex items-center justify-center text-sm text-gray-600 hover:bg-primary hover:text-white transition-all"
+      >
+        <i class="fas fa-sync-alt"></i>
+      </button>
+      <button
+        [routerLink]="['/details', proudct()._id, proudct().slug]"
+        class="w-9 h-9 bg-white shadow-sm border border-gray-100 rounded-full flex items-center justify-center text-sm text-gray-600 hover:bg-primary hover:text-white transition-all"
+      >
+        <i class="far fa-eye"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="space-y-1">
+    <p class="text-sm text-gray-500">{{ proudct().category.name }}</p>
+    <h3
+      class="text-lg font-medium text-secondary hover:text-primary cursor-pointer transition-colors line-clamp-1"
+    >
+      {{ proudct().title }}
+    </h3>
+
+    <div class="flex items-center gap-1">
+      <div class="flex text-yellow-400 text-sm gap-0.5">
+        @for (star of [1, 2, 3, 4, 5]; track star) {
+          @if (star <= proudct().ratingsAverage) {
+            <i class="fas fa-star"></i>
+          } @else if (star - 0.5 <= proudct().ratingsAverage) {
+            <i class="fas fa-star-half-alt"></i>
+          } @else {
+            <i class="far fa-star text-gray-300"></i>
+          }
+        }
+      </div>
+      <span class="text-xs text-gray-500"
+        >{{ proudct().ratingsAverage }} ({{ proudct().ratingsQuantity }})</span
+      >
+    </div>
+
+    <div class="flex items-center justify-between pt-2">
+      <span class="text-lg font-bold text-secondary">{{ proudct().price }} EGP</span>
+      <button
+        (click)="addToCart(proudct()._id)"
+        class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors active:scale-95"
+      >
+        <i class="fas fa-plus"></i>
+      </button>
+    </div>
+  </div>
+</div>

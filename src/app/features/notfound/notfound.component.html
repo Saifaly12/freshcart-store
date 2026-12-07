@@ -1,0 +1,133 @@
+<main class="relative isolate min-h-screen overflow-hidden bg-white px-4 py-16 sm:px-6 lg:px-8">
+  <!-- Background Decorations -->
+  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div class="absolute -left-32 top-20 h-80 w-80 rounded-full bg-green-50/70 blur-3xl"></div>
+    <div class="absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-green-50/70 blur-3xl"></div>
+
+    <div class="absolute left-[9%] top-[18%] h-3 w-3 rounded-full bg-green-200"></div>
+    <div class="absolute right-[13%] top-[32%] h-5 w-5 rounded-full bg-green-100"></div>
+    <div class="absolute bottom-[18%] left-[16%] h-4 w-4 rounded-full bg-green-100"></div>
+    <div class="absolute bottom-[28%] right-[10%] h-3 w-3 rounded-full bg-green-200"></div>
+  </div>
+
+  <!-- Main Content -->
+  <section
+    class="mx-auto flex min-h-[calc(100vh-8rem)] max-w-7xl flex-col items-center justify-center text-center"
+  >
+    <!-- Illustration -->
+    <div class="relative mb-10 flex h-64 w-64 items-center justify-center sm:h-72 sm:w-72">
+      <!-- Main Illustration Card -->
+      <div
+        class="relative flex h-48 w-48 items-center justify-center rounded-[40px] bg-green-50 sm:h-56 sm:w-56"
+      >
+        <svg
+          class="h-28 w-28 text-green-500 sm:h-32 sm:w-32"
+          viewBox="0 0 120 120"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M13 22H25L36 77C37 82 41 85 46 85H91"
+            stroke="currentColor"
+            stroke-width="8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <path
+            d="M30 33H105L95 69H38L30 33Z"
+            fill="currentColor"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+
+          <circle cx="47" cy="99" r="7" fill="currentColor" />
+          <circle cx="87" cy="99" r="7" fill="currentColor" />
+        </svg>
+      </div>
+
+      <!-- 404 Badge -->
+      <div
+        class="absolute right-0 top-0 flex h-24 w-24 items-center justify-center rounded-full border-[7px] border-white bg-green-600 sm:h-28 sm:w-28"
+      >
+        <span class="text-3xl font-black tracking-tight text-white sm:text-4xl"> 404 </span>
+      </div>
+
+      <!-- Decorative Elements -->
+      <div class="absolute bottom-2 left-8 flex items-center gap-3">
+        <span class="h-2.5 w-2.5 rounded-full bg-green-400"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-green-300"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-green-400"></span>
+      </div>
+    </div>
+
+    <!-- Text Content -->
+    <div class="max-w-2xl">
+      <span
+        class="mb-4 inline-flex items-center gap-2 rounded-full bg-green-50 px-4 py-2 text-xs font-semibold uppercase tracking-[2px] text-green-700"
+      >
+        <span class="h-2 w-2 rounded-full bg-green-500"></span>
+        Page not found
+      </span>
+
+      <h1
+        class="text-4xl font-black leading-none tracking-[-1.2px] text-[#010000] sm:text-5xl lg:text-6xl"
+      >
+        Oops! Nothing
+        <span class="text-green-600">Here.</span>
+      </h1>
+
+      <p
+        class="mx-auto mt-6 max-w-lg text-sm font-medium leading-[1.8] text-[#6C6B6B] sm:text-base"
+      >
+        Looks like you've wandered off the path. The page you're looking for doesn't exist or may
+        have been moved. Let's get you back on track.
+      </p>
+    </div>
+
+    <!-- Actions -->
+    <div class="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+      <a
+        routerLink="/"
+        class="inline-flex w-full items-center justify-center gap-3 rounded-full bg-green-600 px-8 py-4 text-sm font-bold text-white transition-colors duration-300 hover:bg-green-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-600 sm:w-auto"
+      >
+        <svg
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m3 10 9-7 9 7" />
+          <path d="M5 9v11h14V9" />
+          <path d="M9 20v-7h6v7" />
+        </svg>
+
+        Go to Homepage
+      </a>
+
+      <a
+        routerLink="/shop"
+        class="inline-flex w-full items-center justify-center gap-3 rounded-full border border-gray-200 bg-white px-8 py-4 text-sm font-bold text-gray-800 transition-colors duration-300 hover:border-green-500 hover:bg-green-50 hover:text-green-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-600 sm:w-auto"
+      >
+        Explore Products
+
+        <svg
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </section>
+</main>
